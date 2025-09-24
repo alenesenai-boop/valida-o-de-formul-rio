@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Inscrição nas Promoções do Canal</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ max-width: 600px;
+ margin: 0 auto;
+ padding: 20px;
+ background-color: #f5f5f5;
+ }
+ .container {
+ background-color: white;
+ padding: 30px;
+ border-radius: 8px;
+ box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+ }
+ h1 {
+ text-align: center;
+ color: #333;
+ margin-bottom: 30px;
+ }
+ .form-group {
+ margin-bottom: 20px;
+ }
+ label {
+ display: block;
+ font-weight: bold;
+ margin-bottom: 5px;
+ color: #333;
+ }
+ input[type="text"], select {
+ width: 100%;
+ padding: 10px;
+ border: 2px solid #ddd;
+ border-radius: 4px;
+ font-size: 16px;
+ }
+ .date-group {
+ display: flex;
+ gap: 10px;
+ }
+ .date-group input {
+ flex: 1;
+ }
+ .sports-group {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+ gap: 10px;
+ margin-top: 10px;
+ }
+ .sport-item {
+ display: flex;
+ align-items: center;
+ gap: 5px;
+ }
+ .sport-item input[type="checkbox"] {
+ width: auto;
+ }
+ .submit-btn {
+ background-color: #007bff;
+ color: white;
+ padding: 12px 30px;
+ border: none;
+ border-radius: 4px;
+ font-size: 16px;
+ cursor: pointer;
+ display: block;
+ margin: 20px auto 0;
+ }
+ .submit-btn:hover {
+ background-color: #0056b3;
+ }
+ .error {
+ color: red;
+ font-size: 14px;
+ margin-top: 5px;
+ }
+ .success {
+ color: green;
+ font-weight: bold;
+ text-align: center;
+ margin-top: 20px;
+ }
+ </style>
+</head>
+<body>
+ <div class="container">
+ <h1>Inscrição nas promoções do canal</h1>
+ 
+ <form id="inscricaoForm">
+ <div class="form-group">
+ <label for="name">Nome:</label>
+ <input type="text" id="name" name="name" maxlength="80">
+ <div id="nameError" class="error"></div>
+ </div>
+
+ <div class="form-group">
+ <label for="nickname">Apelido:</label>
+ <input type="text" id="nickname" name="nickname" maxlength="20">
+ <div id="nicknameError" class="error"></div>
+ </div>
+
+ <div class="form-group">
+ <label>Data de nascimento:</label>
+ <div class="date-group">
+ <input type="text" id="day" name="day" placeholder="Dia" maxlength="2">
+ <input type="text" id="month" name="month" placeholder="Mês" maxlength="2">
+ <input type="text" id="year" name="year" placeholder="Ano" maxlength="4">
+ </div>
+ <div id="dateError" class="error"></div>
+ </div>
+
+ <div class="form-group">
+ <label for="cpf">CPF:</label>
+ <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14">
+ <div id="cpfError" class="error"></div>
+ </div>
+
+ <div class="form-group">
+ <label for="team_id">Time do coração:</label>
+ <select id="team_id" name="team_id">
+ <option value="">Selecione...</option>
+ <option value="1">Time 1</option>
+ <option value="2">Time 2</option>
+ <option value="100">Time Nacional</option>
+ </select>
+ <div id="teamError" class="error"></div>
+ </div>
+
+ <div class="form-group">
+ <label>Esportes de Interesse:</label>
+ <div class="sports-group">
+ <div class="sport-item">
+ <input type="checkbox" id="sport1" name="sport" value="1">
+ <label for="sport1">Futebol</label>
+ </div>
+ <div class="sport-item">
+ <input type="checkbox" id="sport2" name="sport" value="2">
+ <label for="sport2">Vôlei</label>
+ </div>
+ <div class="sport-item">
+ <input type="checkbox" id="sport3" name="sport" value="3">
+ <label for="sport3">Basquete</label>
+ </div>
+ <div class="sport-item">
+ <input type="checkbox" id="sport4" name="sport" value="4">
+ <label for="sport4">Futsal</label>
+ </div>
+ <div class="sport-item">
+ <input type="checkbox" id="sport5" name="sport" value="5">
+ <label for="sport5">Automobilismo</label>
+ </div>
+ <div class="sport-item">
+ <input type="checkbox" id="sport6" name="sport" value="6">
+ <label for="sport6">Artes Marciais</label>
+ </div>
+ <div class="sport-item">
+ <input type="checkbox" id="sport7" name="sport" value="7">
+ <label for="sport7">Natação</label>
+ </div>
+ </div>
+ <div id="sportsError" class="error"></div>
+ </div>
+
+ <button type="submit" class="submit-btn">Enviar</button>
+ </form>
+
+ <div id="result" class="success"></div>
+ </div>
+
+ <script>
+//Ocultar texto das mensagens anteriores
+ // FUNÇÃO 1: VALIDAÇÃO DO FORMULÁRIO
+ function validateForm() {
+ let isValid = true;
+ 
+ // Limpar mensagens de erro anteriores
+ clearErrors();
+ 
+ // Validar Nome (10-80 caracteres)
+ const name = document.getElementById('name').value;
+ if (name.length < 10 || name.length > 80) {
+ showError('nameError', 'Nome deve ter entre 10 e 80 caracteres');
+ isValid = false;
+ }
+ 
+ // Validar Apelido (2-20 caracteres)
+ const nickname = document.getElementById('nickname').value;
+ if (nickname.length < 2 || nickname.length > 20) {
+ showError('nicknameError', 'Apelido deve ter entre 2 e 20 caracteres');
+ isValid = false;
+ }
+ 
+ // Validar Data de Nascimento
+ const day = parseInt(document.getElementById('day').value);
+ const month = parseInt(document.getElementById('month').value);
+ const year = parseInt(document.getElementById('year').value);
+ 
+ if (!day || day < 1 || day > 31) {
+ showError('dateError', 'Dia inválido (1-31)');
+ isValid = false;
+ }
+ if (!month || month < 1 || month > 12) {
+ showError('dateError', 'Mês inválido (1-12)');
+ isValid = false;
+ }
+ if (!year || year < 1900 || year > new Date().getFullYear()) {
+ showError('dateError', 'Ano inválido');
+ isValid = false;
+ }
+ 
+ // Validar CPF (formato XXX.XXX.XXX-XX)
+ const cpf = document.getElementById('cpf').value;
+ const cpfPattern = /^\d{3}\.\d{3}\.\d{3}-\d{2}$/;
+ if (!cpfPattern.test(cpf)) {
+ showError('cpfError', 'CPF deve estar no formato 000.000.000-00');
+ isValid = false;
+ }
+ 
+ // Validar Time do Coração
+ const teamId = document.getElementById('team_id').value;
+ if (!teamId) {
+ showError('teamError', 'Selecione um time');
+ isValid = false;
+ }
+ 
+ // Validar Esportes (pelo menos um deve ser selecionado)
+ const sportsChecked = document.querySelectorAll('input[name="sport"]:checked');
+ if (sportsChecked.length === 0) {
+ showError('sportsError', 'Selecione pelo menos um esporte');
+ isValid = false;
+ }
+ 
+ return isValid;
+ }
+ 
+ // FUNÇÃO 2: COLETAR DADOS E RETORNAR JSON
+ function collectFormData() {
+ // Coletar esportes selecionados
+ const sportsChecked = document.querySelectorAll('input[name="sport"]:checked');
+ const sportsArray = Array.from(sportsChecked).map(checkbox => parseInt(checkbox.value));
+ 
+ // Criar objeto com os dados
+ const formData = {
+ "name": document.getElementById('name').value,
+ "nickname": document.getElementById('nickname').value,
+ "birth_date": `${document.getElementById('year').value}-${document.getElementById('month').value.padStart(2, '0')}-${document.getElementById('day').value.padStart(2, '0')}`,
+ "cpf": document.getElementById('cpf').value,
+ "team_id": document.getElementById('team_id').value,
+ "sports": sportsArray
+ };
+ 
+ return formData;
+ }
+ 
+ // Funções auxiliares
+ function clearErrors() {
+ const errorElements = document.querySelectorAll('.error');
+ errorElements.forEach(element => element.textContent = '');
+ }
+ 
+ function showError(elementId, message) {
+ document.getElementById(elementId).textContent = message;
+ }
+ 
+ // Formatação automática do CPF
+ document.getElementById('cpf').addEventListener('input', function(e) {
+ let value = e.target.value.replace(/\D/g, '');
+ value = value.replace(/(\d{3})(\d)/, '$1.$2');
+ value = value.replace(/(\d{3})(\d)/, '$1.$2');
+ value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+ e.target.value = value;
+ });
+ 
+ // Event listener para o formulário
+ document.getElementById('inscricaoForm').addEventListener('submit', function(e) {
+ e.preventDefault();
+ 
+ if (validateForm()) {
+ const jsonData = collectFormData();
+ document.getElementById('result').innerHTML = `
+ <h3>Dados enviados com sucesso!</h3>
+ `;
+ console.log('JSON enviado:', jsonData);
+ }
+ });
+ </script>
+</body>
+</html>
